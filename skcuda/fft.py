@@ -186,13 +186,13 @@ def _fft(x_gpu, y_gpu, plan, direction, scale=None):
         raise ValueError('can only compute in-place transform of complex data')
 
     if direction == cufft.CUFFT_FORWARD and \
-           plan.in_dtype in np.sctypes['complex'] and \
-           plan.out_dtype in np.sctypes['float']:
+           np.issubdtype(plan.in_dtype, np.complexfloating) and \
+           np.issubdtype(plan.out_dtype, np.floating):
         raise ValueError('cannot compute forward complex -> real transform')
 
     if direction == cufft.CUFFT_INVERSE and \
-           plan.in_dtype in np.sctypes['float'] and \
-           plan.out_dtype in np.sctypes['complex']:
+           np.issubdtype(plan.in_dtype, np.floating) and \
+           np.issubdtype(plan.out_dtype, np.complexfloating):
         raise ValueError('cannot compute inverse real -> complex transform')
 
     if plan.fft_type in [cufft.CUFFT_C2C, cufft.CUFFT_Z2Z]:

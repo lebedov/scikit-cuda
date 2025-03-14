@@ -634,8 +634,9 @@ diff.cache = {}
 
 
 # List of available numerical types provided by numpy:
-num_types = [np.sctypeDict[t] for t in \
-             np.typecodes['AllInteger']+np.typecodes['AllFloat']]
+num_types = set(f for f in np.sctypeDict.values() if (np.issubdtype(f, np.floating) or 
+                                                      np.issubdtype(f, np.complexfloating) or
+                                                      np.issubdtype(f, np.integer)))
 
 # Numbers of bytes occupied by each numerical type:
 num_nbytes = dict((np.dtype(t),t(1).nbytes) for t in num_types)
